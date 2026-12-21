@@ -1,0 +1,14 @@
+diff --git a/src/backends/sdl1.c b/src/backends/sdl1.c
+index 0dcb2dc3..504e26ff 100644
+--- a/src/backends/sdl1.c
++++ b/src/backends/sdl1.c
+@@ -746,6 +746,9 @@ bool platformHandleEvents(void) {
+         if (SDL_JoystickNumButtons(exj) > 9 &&
+             SDL_JoystickGetButton(exj, 8) && SDL_JoystickGetButton(exj, 9))
+             return true;
++        /* MiaUI (patch 009): MENU (sdl 10) alone quits, as in MiaUI's other ports. */
++        if (SDL_JoystickNumButtons(exj) > 10 && SDL_JoystickGetButton(exj, 10))
++            return true;
+     }
+ 
+     return false;
